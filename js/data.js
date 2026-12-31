@@ -168,6 +168,36 @@ const EXERCISES = {
     alt: "Cable rope curl.",
   },
 
+  /* ---------- ARMS & SHOULDERS ---------- */
+  arnoldPress: {
+    name: "Seated Arnold press",
+    sets: 3, reps: "10–12", rest: 90,
+    main: ["shoulders"], helper: ["triceps", "traps"],
+    anim: "ohpSeated", load: "db",
+    alt: "Seated dumbbell shoulder press with lighter dumbbells.",
+  },
+  closeGripBench: {
+    name: "Close-grip bench press",
+    sets: 3, reps: "8–10", rest: 120,
+    main: ["triceps"], helper: ["chest", "shoulders"],
+    anim: "press", load: "bar",
+    alt: "Push-ups with hands close together, or cable triceps pushdown.",
+  },
+  bbCurl: {
+    name: "Barbell curl",
+    sets: 3, reps: "8–10", rest: 90,
+    main: ["biceps"], helper: ["forearms"],
+    anim: "curl", load: "bar",
+    alt: "Dumbbell curls (lighter, one arm at a time).",
+  },
+  cableOhExt: {
+    name: "Cable overhead triceps extension",
+    sets: 3, reps: "10–12", rest: 60,
+    main: ["triceps"], helper: ["shoulders"],
+    anim: "ohExt", load: null,
+    alt: "Cable triceps pushdown.",
+  },
+
   /* ---------- LEGS ---------- */
   backSquat: {
     name: "Barbell back squat",
@@ -204,33 +234,12 @@ const EXERCISES = {
     anim: "plank", load: null,
     alt: "Plank on your knees, or shorter 15–20 s holds.",
   },
-  gobletSquat: {
-    name: "Goblet squat",
-    sets: 3, reps: "10–12", rest: 90,
-    main: ["quads", "glutes"], helper: ["abs", "hamstrings"],
-    anim: "gobletSquat", load: "db",
-    alt: "Bodyweight squat to a bench.",
-  },
   hipThrust: {
     name: "Barbell hip thrust",
     sets: 3, reps: "10–12", rest: 90,
     main: ["glutes"], helper: ["hamstrings", "quads"],
     anim: "hipThrust", load: "bar",
     alt: "Glute bridge on the floor (bodyweight or a dumbbell).",
-  },
-  splitSquat: {
-    name: "Bulgarian split squat",
-    sets: 3, reps: "8–10 each leg", rest: 90,
-    main: ["quads", "glutes"], helper: ["hamstrings", "calves"],
-    anim: "lunge", load: "db",
-    alt: "Split squat with both feet on the floor.",
-  },
-  singleCalf: {
-    name: "Single-leg calf raise",
-    sets: 3, reps: "12–15 each", rest: 60,
-    main: ["calves"], helper: [],
-    anim: "calf", load: "db",
-    alt: "Two-leg calf raise.",
   },
   crunch: {
     name: "Crunch",
@@ -299,14 +308,14 @@ const WEEK = [
     ex: ["benchPress", "seatedDbPress", "inclineDbPress", "latRaise", "pushdown"], cardio: "moderateWalk" },
   { day: "Tue", name: "Pull A", focus: "Back · Rear shoulders · Biceps",
     ex: ["bbRow", "latPulldown", "dbRow", "facePull", "dbCurl"], cardio: "bikeIntervals" },
-  { day: "Wed", name: "Legs A", focus: "Quads · Hamstrings · Glutes · Core",
-    ex: ["backSquat", "dbRdl", "lunge", "calfRaise", "plank"], cardio: "easyWalk" },
+  { day: "Wed", name: "Legs", focus: "Quads · Hamstrings · Glutes · Calves · Core",
+    ex: ["backSquat", "dbRdl", "hipThrust", "lunge", "calfRaise", "plank"], cardio: "easyWalk" },
   { day: "Thu", name: "Push B", focus: "Chest · Shoulders · Triceps",
     ex: ["dbBench", "ohp", "cableFly", "cableLatRaise", "ohTriceps"], cardio: "moderateBike" },
   { day: "Fri", name: "Pull B", focus: "Back · Rear shoulders · Biceps",
     ex: ["deadlift", "seatedRow", "straightArm", "rearFly", "hammerCurl"], cardio: "treadIntervals" },
-  { day: "Sat", name: "Legs B", focus: "Glutes · Quads · Core",
-    ex: ["gobletSquat", "hipThrust", "splitSquat", "singleCalf", "crunch"], cardio: "easyWalk" },
+  { day: "Sat", name: "Arms", focus: "Shoulders · Biceps · Triceps · Abs",
+    ex: ["arnoldPress", "closeGripBench", "bbCurl", "latRaise", "cableOhExt", "crunch"], cardio: "moderateWalk" },
   { day: "Sun", name: "Rest", focus: "Recover, eat well, sleep",
     ex: [], cardio: "restWalk" },
 ];

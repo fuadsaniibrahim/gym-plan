@@ -299,6 +299,64 @@ const GUIDE = {
     ],
   },
 
+  /* ---------- ARMS & SHOULDERS ---------- */
+  arnoldPress: {
+    start: [0.10, "db"],
+    steps: [
+      "Sit on an upright bench, back against the pad.",
+      "Hold the dumbbells in front of your shoulders, palms facing you, elbows in front.",
+      "Press up while turning your palms to face forward, until arms are almost straight.",
+      "Reverse the turn on the way down, ending palms facing you at chin level.",
+    ],
+    mistakes: [
+      ["Rushing the twist", "Turn the palms smoothly through the whole press."],
+      ["Arching the lower back", "Back flat against the pad, abs braced."],
+      ["Going too heavy", "Start lighter than your normal shoulder press."],
+    ],
+  },
+  closeGripBench: {
+    start: [0.35, "bar"],
+    steps: [
+      "Lie on the bench like a normal bench press.",
+      "Grip the bar about shoulder-width (hands just inside where your chest starts).",
+      "Lower slowly to your lower chest with elbows close to your sides.",
+      "Press up by straightening your arms, squeezing the back of the arms at the top.",
+    ],
+    mistakes: [
+      ["Hands too close together", "Shoulder-width is enough – very narrow hurts the wrists."],
+      ["Elbows flaring out", "Keep elbows tucked so the triceps do the work."],
+      ["No spotter or safeties", "Use safety pins or a spotter, like any bench press."],
+    ],
+  },
+  bbCurl: {
+    start: [0.30, "bar"],
+    steps: [
+      "Stand tall, hold the bar with palms up, hands shoulder-width.",
+      "Pin your elbows to your sides.",
+      "Curl the bar up to your upper chest, squeezing the biceps.",
+      "Lower slowly (2–3 s) until arms are straight.",
+    ],
+    mistakes: [
+      ["Swinging the hips to lift the bar", "Stand still; lighter bar (an EZ bar or empty bar is fine)."],
+      ["Elbows moving forward", "Elbows stay by your ribs."],
+      ["Dropping the bar fast", "Control the way down – that's half the work."],
+    ],
+  },
+  cableOhExt: {
+    start: [0.15, "cable"],
+    steps: [
+      "Attach a rope to the pulley at about chest height. Turn away from the machine.",
+      "Hold the rope behind your head with elbows pointing forward, staggered stance, slight lean.",
+      "Straighten your arms forward and up, spreading the rope ends at the end.",
+      "Let your hands come back slowly behind your head; keep elbows still.",
+    ],
+    mistakes: [
+      ["Elbows moving up and down", "Keep elbows fixed – only the forearms move."],
+      ["Too heavy, body rocking", "Light weight and a steady stance."],
+      ["Short range", "Get a full stretch behind the head each rep."],
+    ],
+  },
+
   /* ---------- LEGS ---------- */
   backSquat: {
     start: [0.45, "bar"],
@@ -372,20 +430,6 @@ const GUIDE = {
       ["Holding your breath", "Breathe slowly through the nose."],
     ],
   },
-  gobletSquat: {
-    start: [0.20, "db1"],
-    steps: [
-      "Hold one dumbbell vertically against your chest, both hands under the top plate.",
-      "Stand with feet shoulder-width, toes slightly out.",
-      "Sit down between your heels, elbows going inside your knees.",
-      "Keep chest tall, then drive through your feet to stand up.",
-    ],
-    mistakes: [
-      ["Dumbbell drifting away from the chest", "Keep it touching your chest."],
-      ["Heels lifting", "Push through the whole foot; put small plates under heels if needed."],
-      ["Knees caving in", "Push knees out with your elbows at the bottom."],
-    ],
-  },
   hipThrust: {
     start: [0.60, "bar"],
     steps: [
@@ -399,34 +443,6 @@ const GUIDE = {
       ["Arching the lower back at the top", "Tuck your chin and ribs down; stop when hips are level."],
       ["Feet too far forward or back", "At the top your shins should be vertical."],
       ["Pushing through the toes", "Drive through your heels."],
-    ],
-  },
-  splitSquat: {
-    start: [0, "bw"],
-    steps: [
-      "Stand about two steps in front of the bench. Put the top of one foot on the bench behind you.",
-      "Hold dumbbells at your sides (start with bodyweight).",
-      "Lower straight down until your back knee almost touches the floor.",
-      "Push through the front heel to stand. Finish all reps, then switch legs.",
-    ],
-    mistakes: [
-      ["Front foot too close to the bench", "Move it forward so the front knee doesn't shoot far past your toes."],
-      ["Losing balance", "Hold the bench or a rack with one hand; go bodyweight first."],
-      ["Pushing off the back leg", "The front leg does the work; the back foot is just for balance."],
-    ],
-  },
-  singleCalf: {
-    start: [0.12, "db"],
-    steps: [
-      "Stand on one foot on a step or plate, heel hanging off.",
-      "Hold a dumbbell in the same-side hand, hold something for balance with the other.",
-      "Rise as high as possible, pause, then lower into a deep stretch.",
-      "Finish all reps, then switch legs.",
-    ],
-    mistakes: [
-      ["Bouncing", "Pause 1 s at the top and bottom."],
-      ["Leaning on the support too much", "Use it only for balance."],
-      ["Short range", "Full stretch and full rise every rep."],
     ],
   },
   crunch: {

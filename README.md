@@ -7,11 +7,11 @@ A mobile-friendly gym web app for training at night in a normal gym. It uses pla
 
 ## Features
 
-- **Weekly plan (Push / Pull / Legs ×2, Sunday rest).** Each exercise shows sets, reps and rest time, step-by-step **how to do it**, common **beginner mistakes with the fix**, and an easier alternative.
+- **Weekly plan (Push, Pull, Legs, Push, Pull, Arms & Shoulders, Sunday rest).** Each exercise shows sets, reps and rest time, step-by-step **how to do it**, common **beginner mistakes with the fix**, and an easier alternative.
 - **Starting weights.** Each exercise has a suggested beginner starting weight for a 67 kg body weight. It shows greyed out in the kg box, the same way the target reps do. Type your own to override it. If you log your body weight on the Progress tab, the estimates scale to match. After your first session, last time's weight replaces the estimate.
 - **Muscle diagrams.** Tap an exercise to see a front and back body diagram (inline SVG). Main muscles pulse in red and helper muscles in a lighter colour. A large looping animation shows the movement: the moving limbs are highlighted, with barbell, dumbbell, bench and cable-machine shapes, pauses at the top and bottom, and on-screen cues like "Lower slowly" and "Press up". Tap it to pause.
 - **Set tracking.** Enter kg and reps, then tick off each set. Last session's numbers appear as placeholders, so ticking an empty set reuses them. Ticking a set starts a rest timer that beeps and vibrates when rest is over.
-- **Night cardio.** A session after each workout: moderate on most days, intervals on Tuesday and Friday, an easy walk after leg days. The timer has warm-up, interval and cool-down segments, beeps between them, and keeps the screen on.
+- **Night cardio.** A session after each workout: moderate on most days, intervals on Tuesday and Friday, an easy walk after leg day. The timer has warm-up, interval and cool-down segments, beeps between them, and keeps the screen on.
 - **Food.** Daily meal ideas using foods easy to get in Kano (beans, eggs, rice, tuwo, moi moi, kosai, fish, chicken, beef, kunu, fruit, zogale and other vegetables). Includes pre- and post-workout options for night training, plus protein and calorie targets worked out from your body weight.
 - **Progress.** A weekly checklist, workout and cardio counts, a body-weight log, and best and last weight for each lift.
 - **Backup.** Export or import your data as a JSON file.
@@ -25,10 +25,10 @@ Training after midnight still counts as the previous day until 4 am.
 |-----|---------|--------------|
 | Mon | Push A: bench press, seated DB press, incline DB press, lateral raise, triceps pushdown | Incline walk, 22 min (moderate) |
 | Tue | Pull A: barbell row, lat pulldown, one-arm DB row, face pull, DB curl | Bike intervals 30/60 (19 min) |
-| Wed | Legs A: back squat, DB Romanian deadlift, reverse lunge, calf raise, plank | Easy walk, 15 min |
+| Wed | Legs: back squat, DB Romanian deadlift, hip thrust, reverse lunge, calf raise, plank | Easy walk, 15 min |
 | Thu | Push B: DB bench, overhead press, cable fly, cable lateral raise, overhead triceps extension | Steady bike, 22 min (moderate) |
 | Fri | Pull B: deadlift, seated cable row, straight-arm pulldown, rear-delt fly, hammer curl | Treadmill hill intervals (22 min) |
-| Sat | Legs B: goblet squat, hip thrust, Bulgarian split squat, single-leg calf raise, crunch | Easy walk, 15 min |
+| Sat | Arms & Shoulders: Arnold press, close-grip bench, barbell curl, lateral raise, cable overhead triceps extension, crunch | Incline walk, 22 min (moderate) |
 | Sun | Rest + optional stretching | Optional relaxed walk |
 
 **Progression:** once you hit the top of the rep range on every set, add 2.5 kg to the barbell or move up to the next dumbbell.
