@@ -139,7 +139,7 @@ const ANIMS = {
   },
   ohp: {
     A: { elbow: [90, 72], hand: [102, 56] },
-    B: { elbow: [106, 34], hand: [102, 10] },
+    B: { elbow: [106, 36], hand: [102, 16] },
     loadAt: ["hand"],
   },
   ohpSeated: {
@@ -243,61 +243,118 @@ function resolvePose(def, which) {
   return p;
 }
 
+/* On-screen cues: [moving A→B, moving B→A] */
+const ANIM_SAY = {
+  squat: ["Sit down and back", "Drive up"], gobletSquat: ["Sit down between heels", "Drive up"],
+  hinge: ["Hips back, back flat", "Squeeze glutes, stand"], deadlift: ["Hips back, lower", "Push the floor, stand tall"],
+  press: ["Lower to chest (slow)", "Press up"], ohp: ["Press up", "Lower to shoulders"], ohpSeated: ["Press up", "Lower to ears"],
+  row: ["Pull to belly button", "Lower slowly"], pulldown: ["Pull to upper chest", "Arms up slowly"],
+  seatedRow: ["Pull to stomach", "Arms forward slowly"], straightArm: ["Sweep down to thighs", "Up slowly"],
+  facepull: ["Pull to eyes", "Return slowly"], curl: ["Curl up", "Lower slowly"], pushdown: ["Push down", "Up slowly"],
+  ohExt: ["Lower behind head", "Straighten arms"], lunge: ["Lower down", "Push up"], calf: ["Rise up", "Lower slowly"],
+  hipThrust: ["Drive hips up", "Lower slowly"], plank: ["Brace, body straight", "Keep breathing"],
+  crunch: ["Curl ribs up", "Lower slowly"], raise: ["Raise to shoulder height", "Lower slowly"], fly: ["Hug together", "Open slowly"],
+};
+const ARM = ["shoulder-elbow", "elbow-hand"], LEGS = ["hip-knee", "knee-foot", "hip-knee2", "knee2-foot2"];
+const FARMS = ["lsh-lel", "lel-lha", "rsh-rel", "rel-rha"];
+/* Limbs that do the work, drawn in the highlight colour. */
+const ANIM_HOT = {
+  squat: LEGS, gobletSquat: LEGS, lunge: LEGS, hinge: ["shoulder-hip", "hip-knee", "hip-knee2"],
+  deadlift: ["shoulder-hip", ...LEGS], press: ARM, ohp: ARM, ohpSeated: ARM, row: ARM, pulldown: ARM,
+  seatedRow: ARM, straightArm: ARM, facepull: ARM, curl: ["elbow-hand"], pushdown: ["elbow-hand"], ohExt: ["elbow-hand"],
+  calf: ["knee-foot", "foot-toe", "knee2-foot2"], hipThrust: ["shoulder-hip", "hip-knee", "hip-knee2"],
+  plank: ["shoulder-hip"], crunch: ["shoulder-hip"], raise: FARMS, fly: FARMS,
+};
+const BONE_W = {
+  "shoulder-hip": 14, "hip-knee": 12, "hip-knee2": 12, "knee-foot": 10, "knee2-foot2": 10,
+  "shoulder-elbow": 9, "elbow-hand": 8, "shoulder-head": 7, "foot-toe": 7,
+  "neck-pelvis": 13, "lsh-rsh": 9, "lhip-rhip": 10, "neck-head": 7,
+};
+
 class MoveAnim {
   constructor(key, load) {
-    this.def = ANIMS[key] || ANIMS.curl;
+    this.key = ANIMS[key] ? key : "curl";
+    this.def = ANIMS[this.key];
     this.load = load;
+    this.say = ANIM_SAY[this.key] || ["", ""];
+    const hot = new Set(ANIM_HOT[this.key] || []);
     this.A = resolvePose(this.def, "A");
     this.B = resolvePose(this.def, "B");
     const front = this.def.view === "front";
     this.bones = (front ? FRONT_BONES : SIDE_BONES).concat(this.def.extraBones || []);
     this.el = document.createElementNS(SVGNS, "svg");
-    this.el.setAttribute("viewBox", "0 0 200 200");
+    this.el.setAttribute("viewBox", "0 -18 200 218");
     this.el.setAttribute("class", "anim");
-    this.el.setAttribute("aria-label", "Movement animation");
+    this.el.setAttribute("role", "img");
+    this.el.setAttribute("aria-label", "Movement animation. Tap to pause.");
     const mk = (tag, attrs, parent = this.el) => {
       const n = document.createElementNS(SVGNS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
       parent.appendChild(n);
       return n;
     };
-    mk("line", { x1: 0, y1: 189, x2: 200, y2: 189, class: "ground" });
+    mk("rect", { x: 0, y: 189, width: 200, height: 11, class: "floor" });
+    // cable machine tower(s)
+    for (const [, anchor] of this.def.cable || []) {
+      const x = Math.min(194, Math.max(6, anchor[0]));
+      mk("rect", { x: x - 4, y: 0, width: 8, height: 189, rx: 2, class: "tower" });
+      mk("circle", { cx: anchor[0], cy: Math.max(6, anchor[1]), r: 5, class: "pulley" });
+    }
     if (this.def.bench) {
       const [x, y, w, h] = this.def.bench;
-      mk("rect", { x, y, width: w, height: h, rx: 2, class: "bench" });
       mk("line", { x1: x + 8, y1: y + h, x2: x + 8, y2: 189, class: "bench-leg" });
       mk("line", { x1: x + w - 8, y1: y + h, x2: x + w - 8, y2: 189, class: "bench-leg" });
+      mk("rect", { x, y, width: w, height: h + 2, rx: 3, class: "bench" });
     }
-    this.cables = (this.def.cable || []).map(([pt, anchor]) => ({
-      pt, anchor, line: mk("line", { class: "cable" }),
-    }));
-    this.lines = this.bones.map(([a, b, far]) => ({ a, b, line: mk("line", { class: far ? "bone far" : "bone" }) }));
-    this.headEl = mk("circle", { r: 11, class: "head" });
+    this.cables = (this.def.cable || []).map(([pt, anchor]) => ({ pt, anchor: [anchor[0], Math.max(6, anchor[1])], line: mk("line", { class: "cable" }) }));
+    // far limbs first, then body, then near limbs
+    const order = this.bones.slice().sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0));
+    this.lines = order.map(([a, b, far]) => {
+      const id = `${a}-${b}`;
+      const cls = ["bone"];
+      if (far) cls.push("far");
+      if (hot.has(id)) cls.push("hot");
+      const line = mk("line", { class: cls.join(" "), "stroke-width": BONE_W[id] || 8 });
+      return { a, b, line };
+    });
+    this.headEl = mk("circle", { r: 12, class: "head" });
     this.loads = (this.def.loadAt || []).map((pt) => {
-      let node;
-      if (load === "bar") node = mk("circle", { r: 11, class: "plate" });
-      else if (load === "db") node = mk("rect", { width: 18, height: 8, rx: 3, class: "db" });
-      else node = null;
-      return { pt, node };
-    }).filter((l) => l.node);
-    this.t0 = performance.now();
-    this.period = 2600;
+      const g = mk("g", { class: "load" });
+      if (load === "bar") {
+        mk("circle", { r: 15, class: "plate" }, g);
+        mk("circle", { r: 4, class: "hub" }, g);
+      } else if (load === "db") {
+        if (front) mk("rect", { x: -4, y: -9, width: 8, height: 18, rx: 3, class: "db" }, g);
+        else { mk("rect", { x: -11, y: -4, width: 22, height: 8, rx: 2, class: "db-handle" }, g); mk("circle", { r: 7, class: "db" }, g); }
+      } else { g.remove(); return null; }
+      return { pt, g };
+    }).filter(Boolean);
+    this.label = mk("text", { x: 4, y: -5, class: "cue" });
+    this.pauseTxt = mk("text", { x: 196, y: -5, class: "paused", "text-anchor": "end" });
+    this.period = 3800;
+    this.elapsed = 0;
+    this.last = null;
     this.running = false;
-    this.frame(this.t0);
+    this.paused = false;
+    this.el.addEventListener("click", () => this.toggle());
+    this.frame(0);
   }
-  pose(t) {
-    // ease in-out back and forth; hold briefly at each end
+  /* 0–10% hold start, 10–50% move, 50–60% hold end, 60–100% move back */
+  phase(t) {
     const ph = (t % this.period) / this.period;
-    const k = (1 - Math.cos(ph * Math.PI * 2)) / 2;
+    const ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+    if (ph < 0.1) return { k: 0, dir: 0 };
+    if (ph < 0.5) return { k: ease((ph - 0.1) / 0.4), dir: 0 };
+    if (ph < 0.6) return { k: 1, dir: 1 };
+    return { k: 1 - ease((ph - 0.6) / 0.4), dir: 1 };
+  }
+  frame(t) {
+    const { k, dir } = this.phase(t);
     const p = {};
     for (const key in this.A) {
       const a = this.A[key], b = this.B[key] || a;
       p[key] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
     }
-    return p;
-  }
-  frame(now) {
-    const p = this.pose(now - this.t0);
     for (const l of this.lines) {
       const a = p[l.a], b = p[l.b];
       if (!a || !b) continue;
@@ -311,18 +368,24 @@ class MoveAnim {
     }
     this.headEl.setAttribute("cx", p.head[0]);
     this.headEl.setAttribute("cy", p.head[1]);
-    for (const l of this.loads) {
-      const [x, y] = p[l.pt];
-      if (this.load === "bar") { l.node.setAttribute("cx", x); l.node.setAttribute("cy", y); }
-      else { l.node.setAttribute("x", x - 9); l.node.setAttribute("y", y - 4); }
-    }
+    for (const l of this.loads) l.g.setAttribute("transform", `translate(${p[l.pt][0]},${p[l.pt][1]})`);
+    this.label.textContent = this.say[dir];
+  }
+  toggle() {
+    this.paused = !this.paused;
+    this.pauseTxt.textContent = this.paused ? "Paused · tap" : "";
+    if (!this.paused) this.last = null;
   }
   start() {
     if (this.running) return;
     this.running = true;
     const loop = (now) => {
       if (!this.running) return;
-      this.frame(now);
+      if (!this.paused) {
+        if (this.last !== null) this.elapsed += Math.min(100, now - this.last);
+        this.last = now;
+        this.frame(this.elapsed);
+      }
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);

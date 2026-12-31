@@ -30,11 +30,6 @@ const EXERCISES = {
     sets: 3, reps: "8–10", rest: 120,
     main: ["chest"], helper: ["shoulders", "triceps"],
     anim: "press", load: "bar",
-    tips: [
-      "Feet flat, squeeze shoulder blades together and down.",
-      "Lower the bar to mid-chest, elbows about 45° from your body.",
-      "Press up and slightly back. Use a spotter or safety pins.",
-    ],
     alt: "Dumbbell bench press or push-ups (knees down if needed).",
   },
   seatedDbPress: {
@@ -42,11 +37,6 @@ const EXERCISES = {
     sets: 3, reps: "8–12", rest: 90,
     main: ["shoulders"], helper: ["triceps", "traps"],
     anim: "ohpSeated", load: "db",
-    tips: [
-      "Bench upright, back flat against the pad.",
-      "Start with dumbbells at ear height, palms forward.",
-      "Press up without clashing the dumbbells; don't arch your lower back.",
-    ],
     alt: "Lighter dumbbells, one arm at a time, or a cable shoulder press.",
   },
   inclineDbPress: {
@@ -54,11 +44,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 90,
     main: ["chest"], helper: ["shoulders", "triceps"],
     anim: "press", load: "db",
-    tips: [
-      "Set the bench to a low incline (about 30°).",
-      "Lower the dumbbells to the sides of your upper chest.",
-      "Press up and slightly together; control the way down (2–3 s).",
-    ],
     alt: "Flat dumbbell press or incline push-ups on the bench.",
   },
   latRaise: {
@@ -66,11 +51,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["shoulders"], helper: ["traps"],
     anim: "raise", load: "db",
-    tips: [
-      "Light weight. Slight bend in the elbows.",
-      "Raise out to the sides until arms are level with your shoulders.",
-      "Lead with the elbows; don't swing or shrug.",
-    ],
     alt: "Seated lateral raise or one arm at a time holding the bench.",
   },
   pushdown: {
@@ -78,11 +58,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 60,
     main: ["triceps"], helper: ["forearms"],
     anim: "pushdown", load: null,
-    tips: [
-      "High pulley with a rope or bar. Elbows pinned to your sides.",
-      "Push down until arms are straight, squeeze for a second.",
-      "Only your forearms move; don't lean over the weight.",
-    ],
     alt: "Bench dips with bent knees, or a lighter weight with one arm.",
   },
   dbBench: {
@@ -90,11 +65,6 @@ const EXERCISES = {
     sets: 3, reps: "8–12", rest: 90,
     main: ["chest"], helper: ["shoulders", "triceps"],
     anim: "press", load: "db",
-    tips: [
-      "Kick the dumbbells up from your knees as you lie back.",
-      "Lower slowly until you feel a stretch in your chest.",
-      "Press up; keep wrists straight over elbows.",
-    ],
     alt: "Push-ups (on knees or hands on the bench).",
   },
   ohp: {
@@ -102,11 +72,6 @@ const EXERCISES = {
     sets: 3, reps: "8–10", rest: 120,
     main: ["shoulders"], helper: ["triceps", "traps", "abs"],
     anim: "ohp", load: "bar",
-    tips: [
-      "Bar on your front shoulders, hands just outside shoulder width.",
-      "Squeeze glutes and abs so your back doesn't arch.",
-      "Move your head back slightly, press straight up, then push your head through.",
-    ],
     alt: "Seated dumbbell shoulder press.",
   },
   cableFly: {
@@ -114,11 +79,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["chest"], helper: ["shoulders"],
     anim: "fly", load: null,
-    tips: [
-      "Handles at chest height, staggered stance, slight forward lean.",
-      "Keep a soft bend in the elbows like hugging a tree.",
-      "Bring hands together in front of your chest, squeeze, return slowly.",
-    ],
     alt: "Dumbbell fly on a flat bench (light), or single-arm cable fly.",
   },
   cableLatRaise: {
@@ -126,11 +86,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["shoulders"], helper: ["traps"],
     anim: "raise", load: null,
-    tips: [
-      "Low pulley, stand side-on, handle in the far hand.",
-      "Raise out to shoulder height with a slight elbow bend.",
-      "Lower slowly; do both sides.",
-    ],
     alt: "Dumbbell lateral raise with light weights.",
   },
   ohTriceps: {
@@ -138,11 +93,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 60,
     main: ["triceps"], helper: ["shoulders"],
     anim: "ohExt", load: "db",
-    tips: [
-      "Hold one dumbbell with both hands, arms overhead (seated is easier).",
-      "Lower behind your head, keeping elbows pointing up.",
-      "Straighten your arms fully; keep your ribs down.",
-    ],
     alt: "Cable rope pushdown or bench dips with bent knees.",
   },
 
@@ -152,11 +102,6 @@ const EXERCISES = {
     sets: 3, reps: "8–10", rest: 120,
     main: ["lats", "upperBack"], helper: ["rearDelts", "biceps", "lowerBack"],
     anim: "row", load: "bar",
-    tips: [
-      "Hinge at the hips with your back flat, knees soft, chest about 45°.",
-      "Pull the bar to your belly button, elbows back.",
-      "Lower under control; don't jerk your body up.",
-    ],
     alt: "Chest-supported dumbbell row (lie face-down on an incline bench).",
   },
   latPulldown: {
@@ -164,11 +109,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 90,
     main: ["lats"], helper: ["biceps", "upperBack", "rearDelts"],
     anim: "pulldown", load: null,
-    tips: [
-      "High pulley. Sit or kneel, grip a bit wider than shoulders.",
-      "Chest up, pull the bar to your upper chest.",
-      "Think 'elbows down to your pockets'. Control it back up.",
-    ],
     alt: "Single-arm cable pulldown (kneeling), lighter weight.",
   },
   dbRow: {
@@ -176,11 +116,6 @@ const EXERCISES = {
     sets: 3, reps: "10 each arm", rest: 90,
     main: ["lats", "upperBack"], helper: ["biceps", "rearDelts"],
     anim: "row", load: "db",
-    tips: [
-      "One hand and knee on the bench, back flat.",
-      "Pull the dumbbell towards your hip, not your chest.",
-      "Pause at the top, lower until your arm is straight.",
-    ],
     alt: "Two-arm chest-supported dumbbell row on an incline bench.",
   },
   facePull: {
@@ -188,11 +123,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["rearDelts", "upperBack"], helper: ["traps"],
     anim: "facepull", load: null,
-    tips: [
-      "Rope at face height, thumbs pointing back.",
-      "Pull towards your eyes, elbows high and wide.",
-      "Squeeze your shoulder blades; return slowly.",
-    ],
     alt: "Bent-over dumbbell rear-delt fly (very light).",
   },
   dbCurl: {
@@ -200,11 +130,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 60,
     main: ["biceps"], helper: ["forearms"],
     anim: "curl", load: "db",
-    tips: [
-      "Stand tall, elbows by your sides.",
-      "Curl up while turning palms up; squeeze at the top.",
-      "Lower slowly (2–3 s). No swinging.",
-    ],
     alt: "Seated curls or cable curls with a lighter weight.",
   },
   deadlift: {
@@ -212,11 +137,6 @@ const EXERCISES = {
     sets: 3, reps: "5–6", rest: 150,
     main: ["glutes", "hamstrings", "lowerBack"], helper: ["lats", "traps", "quads", "forearms"],
     anim: "deadlift", load: "bar",
-    tips: [
-      "Bar over mid-foot, shins close. Hips higher than knees.",
-      "Flat back, brace your abs, push the floor away.",
-      "Keep the bar close to your legs. Stand tall, don't lean back.",
-    ],
     alt: "Dumbbell Romanian deadlift or kettlebell/dumbbell sumo deadlift.",
   },
   seatedRow: {
@@ -224,11 +144,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 90,
     main: ["upperBack", "lats"], helper: ["biceps", "rearDelts"],
     anim: "seatedRow", load: null,
-    tips: [
-      "Sit tall, knees slightly bent, chest up.",
-      "Pull the handle to your stomach, shoulder blades together.",
-      "Let your arms stretch forward without rounding your back.",
-    ],
     alt: "One-arm dumbbell row.",
   },
   straightArm: {
@@ -236,11 +151,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["lats"], helper: ["triceps", "abs"],
     anim: "straightArm", load: null,
-    tips: [
-      "High pulley, bar or rope. Slight forward lean, soft knees.",
-      "Keep arms nearly straight and sweep the bar down to your thighs.",
-      "Feel your armpits/lats working, not your triceps.",
-    ],
     alt: "Lat pulldown with a lighter weight.",
   },
   rearFly: {
@@ -248,11 +158,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["rearDelts"], helper: ["upperBack", "traps"],
     anim: "raise", load: "db",
-    tips: [
-      "Hinge forward or lie face-down on an incline bench.",
-      "Very light dumbbells, slight bend in elbows.",
-      "Open your arms out wide, pause, lower slowly.",
-    ],
     alt: "Cable face pull with a light weight.",
   },
   hammerCurl: {
@@ -260,11 +165,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 60,
     main: ["biceps", "forearms"], helper: [],
     anim: "curl", load: "db",
-    tips: [
-      "Palms face each other the whole time.",
-      "Elbows stay by your sides.",
-      "Squeeze at the top, lower slowly.",
-    ],
     alt: "Cable rope curl.",
   },
 
@@ -274,11 +174,6 @@ const EXERCISES = {
     sets: 3, reps: "8–10", rest: 150,
     main: ["quads", "glutes"], helper: ["hamstrings", "lowerBack", "abs"],
     anim: "squat", load: "bar",
-    tips: [
-      "Bar on your upper back (not your neck), feet shoulder-width.",
-      "Brace your abs, sit down and back, knees follow your toes.",
-      "Go as low as you can with a flat back. Use safety bars.",
-    ],
     alt: "Goblet squat with a dumbbell, or squat to a bench.",
   },
   dbRdl: {
@@ -286,11 +181,6 @@ const EXERCISES = {
     sets: 3, reps: "10", rest: 120,
     main: ["hamstrings", "glutes"], helper: ["lowerBack", "forearms"],
     anim: "hinge", load: "db",
-    tips: [
-      "Soft knees, push your hips back like closing a car door.",
-      "Dumbbells slide down your thighs; back stays flat.",
-      "Stop when you feel a strong hamstring stretch, then squeeze glutes to stand.",
-    ],
     alt: "Glute bridge on the floor, or a shorter range RDL.",
   },
   lunge: {
@@ -298,11 +188,6 @@ const EXERCISES = {
     sets: 3, reps: "10 each leg", rest: 90,
     main: ["quads", "glutes"], helper: ["hamstrings", "calves"],
     anim: "lunge", load: "db",
-    tips: [
-      "Step back and lower until both knees are about 90°.",
-      "Keep your chest up and front heel down.",
-      "Push through the front foot to stand. Hold the bench for balance if needed.",
-    ],
     alt: "Bodyweight reverse lunge or step-ups on a low box.",
   },
   calfRaise: {
@@ -310,11 +195,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["calves"], helper: [],
     anim: "calf", load: "db",
-    tips: [
-      "Balls of your feet on a plate or step, heels hanging off.",
-      "Rise as high as possible, pause 1 s at the top.",
-      "Lower slowly into a full stretch.",
-    ],
     alt: "Bodyweight calf raises on flat ground.",
   },
   plank: {
@@ -322,11 +202,6 @@ const EXERCISES = {
     sets: 3, reps: "30–45 s", rest: 60,
     main: ["abs"], helper: ["obliques", "shoulders", "glutes"],
     anim: "plank", load: null,
-    tips: [
-      "Elbows under shoulders, body in a straight line.",
-      "Squeeze glutes and brace like you're about to be punched.",
-      "Breathe normally. Stop when your hips start to sag.",
-    ],
     alt: "Plank on your knees, or shorter 15–20 s holds.",
   },
   gobletSquat: {
@@ -334,11 +209,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 90,
     main: ["quads", "glutes"], helper: ["abs", "hamstrings"],
     anim: "gobletSquat", load: "db",
-    tips: [
-      "Hold one dumbbell vertically against your chest.",
-      "Sit between your heels, elbows inside your knees.",
-      "Keep your chest tall and heels down; drive up.",
-    ],
     alt: "Bodyweight squat to a bench.",
   },
   hipThrust: {
@@ -346,11 +216,6 @@ const EXERCISES = {
     sets: 3, reps: "10–12", rest: 90,
     main: ["glutes"], helper: ["hamstrings", "quads"],
     anim: "hipThrust", load: "bar",
-    tips: [
-      "Upper back on the bench edge, bar over your hips (use a pad or towel).",
-      "Feet flat, shins vertical at the top.",
-      "Drive hips up, squeeze glutes hard, chin tucked. Don't arch your back.",
-    ],
     alt: "Glute bridge on the floor (bodyweight or a dumbbell).",
   },
   splitSquat: {
@@ -358,11 +223,6 @@ const EXERCISES = {
     sets: 3, reps: "8–10 each leg", rest: 90,
     main: ["quads", "glutes"], helper: ["hamstrings", "calves"],
     anim: "lunge", load: "db",
-    tips: [
-      "Back foot on the bench, front foot far enough forward.",
-      "Lower straight down until your back knee nearly touches the floor.",
-      "Start with bodyweight; hold the bench or a rack for balance.",
-    ],
     alt: "Split squat with both feet on the floor.",
   },
   singleCalf: {
@@ -370,11 +230,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15 each", rest: 60,
     main: ["calves"], helper: [],
     anim: "calf", load: "db",
-    tips: [
-      "Hold something for balance, dumbbell in the other hand.",
-      "Full stretch at the bottom, high at the top.",
-      "Slow and controlled, no bouncing.",
-    ],
     alt: "Two-leg calf raise.",
   },
   crunch: {
@@ -382,11 +237,6 @@ const EXERCISES = {
     sets: 3, reps: "12–15", rest: 60,
     main: ["abs"], helper: ["obliques"],
     anim: "crunch", load: null,
-    tips: [
-      "Lie on your back, knees bent, hands by your ears (don't pull your neck).",
-      "Curl your ribs towards your hips; lower back stays down.",
-      "Breathe out as you come up.",
-    ],
     alt: "Dead bug or knee plank.",
   },
 };

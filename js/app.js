@@ -221,7 +221,9 @@
       const sets = getSets(date, id);
       const complete = sets.every((s) => s.done);
       const last = lastFor(id, date);
-      const lastTxt = last ? `Last (${fmtShort(last.date)}): ${last.sets.map(setText).join(" · ")}` : "";
+      const est = estimateKg(id, bodyKg());
+      const lastTxt = last ? `Last (${fmtShort(last.date)}): ${last.sets.map(setText).join(" · ")}`
+        : est ? `Start ≈ ${estimateText(id, est)}` : "Start with bodyweight";
       h += `<article class="card ex${complete ? " complete" : ""}${ui.open === id ? " open" : ""}" data-ex="${id}">
         <button type="button" class="ex-head" data-act="toggle" aria-expanded="${ui.open === id}">
           <span class="ex-num">${complete ? "✓" : n + 1}</span>
@@ -257,12 +259,14 @@
     const sets = getSets(date, id);
     const last = lastFor(id, date);
     const names = (arr) => arr.map((m) => MUSCLE_NAMES[m]).join(", ");
+    const guide = GUIDE[id];
+    const est = estimateKg(id, bodyKg());
 
     body.innerHTML = `
+      <div class="anim-wrap" data-slot="anim"><div class="anim-key"><span><i class="k-hot"></i>Moving part</span><span>Tap to pause</span></div></div>
       <div class="figs">
         <div class="fig" data-slot="front"><span class="cap">Front</span></div>
         <div class="fig" data-slot="back"><span class="cap">Back</span></div>
-        <div class="fig" data-slot="anim"><span class="cap">Movement</span></div>
       </div>
       <div class="legend">
         <span class="lm"><i></i><b>Main:</b>&nbsp;${esc(names(ex.main))}</span>
@@ -272,7 +276,7 @@
         <div class="sets-head"><span style="text-align:center">Set</span><span style="text-align:center">kg</span><span style="text-align:center">Reps</span><span></span></div>
         ${sets.map((s, i) => {
           const ls = last && last.sets[i];
-          const phW = ls && ls.w !== "" ? ls.w : "kg";
+          const phW = ls && ls.w !== "" ? ls.w : est ? String(est) : "BW";
           const phR = ls && ls.r !== "" ? ls.r : ex.reps.split(/[–\s]/)[0];
           return `<div class="set${s.done ? " done" : ""}" data-i="${i}">
             <span class="sn">${i + 1}</span>
@@ -281,10 +285,14 @@
             <button type="button" class="tick" data-act="tick" aria-label="Mark set ${i + 1} done" aria-pressed="${s.done}">${TICK}</button>
           </div>`;
         }).join("")}
-        <div class="lastline">${last ? `Last time (${fmtShort(last.date)}): <b>${esc(last.sets.map(setText).join(" · "))}</b>` : "No previous log yet. Start light and focus on form."}</div>
+        <div class="lastline">${last ? `Last time (${fmtShort(last.date)}): <b>${esc(last.sets.map(setText).join(" · "))}</b>` : "No log yet. The grey numbers are a starting suggestion. Type your own if it feels too easy or too hard."}</div>
+        <div class="startbox"><b>Suggested start for ${bodyKg()} kg body weight:</b> ${esc(est ? estimateText(id, est) : estimateText(id, 0))}.
+          <span class="muted">Pick a weight you can lift for all reps with 2–3 reps still in the tank.${bwLogged() ? "" : " Log your weight in Progress to update this."}</span></div>
       </div>
-      <div class="subhead">Form tips</div>
-      <ul class="tips">${ex.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="subhead">How to do it</div>
+      <ol class="steps">${guide.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
+      <div class="subhead">Beginner mistakes</div>
+      <div class="mistakes">${guide.mistakes.map(([bad, fix]) => `<div class="mk"><div class="bad">✕ ${esc(bad)}</div><div class="fix">✓ ${esc(fix)}</div></div>`).join("")}</div>
       <div class="alt"><b>Easier option:</b> ${esc(ex.alt)}</div>`;
 
     body.querySelector('[data-slot="front"]').prepend(bodySVG("front", ex.main, ex.helper));
@@ -355,7 +363,7 @@
       const patch = { done: nowDone };
       if (nowDone) {
         // Fill empty fields from the placeholder (last time's numbers / target reps)
-        if (wIn.value.trim() === "" && wIn.placeholder !== "kg") wIn.value = wIn.placeholder;
+        if (wIn.value.trim() === "" && wIn.placeholder !== "BW") wIn.value = wIn.placeholder;
         if (rIn.value.trim() === "") rIn.value = rIn.placeholder;
         patch.w = wIn.value.trim();
         patch.r = rIn.value.trim();
@@ -627,6 +635,8 @@
      FOOD
      ========================================================= */
   const latestBw = () => (store.bw.length ? store.bw[store.bw.length - 1].kg : null);
+  const bwLogged = () => store.bw.length > 0;
+  const bodyKg = () => latestBw() || DEFAULT_BW;
 
   function renderFood() {
     const idx = ui.foodDay;

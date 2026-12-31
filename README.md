@@ -7,8 +7,9 @@ A mobile-friendly gym web app for training at night in a normal gym. It uses pla
 
 ## Features
 
-- **Weekly plan (Push / Pull / Legs ×2, Sunday rest).** Each exercise shows sets, reps, rest time, form tips and an easier alternative.
-- **Muscle diagrams.** Tap an exercise to see a front and back body diagram (inline SVG). Main muscles pulse in red and helper muscles in a lighter colour. A looping stick-figure animation shows the movement.
+- **Weekly plan (Push / Pull / Legs ×2, Sunday rest).** Each exercise shows sets, reps and rest time, step-by-step **how to do it**, common **beginner mistakes with the fix**, and an easier alternative.
+- **Starting weights.** Each exercise has a suggested beginner starting weight for a 67 kg body weight. It shows greyed out in the kg box, the same way the target reps do. Type your own to override it. If you log your body weight on the Progress tab, the estimates scale to match. After your first session, last time's weight replaces the estimate.
+- **Muscle diagrams.** Tap an exercise to see a front and back body diagram (inline SVG). Main muscles pulse in red and helper muscles in a lighter colour. A large looping animation shows the movement: the moving limbs are highlighted, with barbell, dumbbell, bench and cable-machine shapes, pauses at the top and bottom, and on-screen cues like "Lower slowly" and "Press up". Tap it to pause.
 - **Set tracking.** Enter kg and reps, then tick off each set. Last session's numbers appear as placeholders, so ticking an empty set reuses them. Ticking a set starts a rest timer that beeps and vibrates when rest is over.
 - **Night cardio.** A session after each workout: moderate on most days, intervals on Tuesday and Friday, an easy walk after leg days. The timer has warm-up, interval and cool-down segments, beeps between them, and keeps the screen on.
 - **Food.** Daily meal ideas using foods easy to get in Kano (beans, eggs, rice, tuwo, moi moi, kosai, fish, chicken, beef, kunu, fruit, zogale and other vegetables). Includes pre- and post-workout options for night training, plus protein and calorie targets worked out from your body weight.
@@ -38,6 +39,7 @@ Training after midnight still counts as the previous day until 4 am.
 index.html             App shell and tab bar
 css/style.css          Styles (dark, mobile-first)
 js/data.js             Exercises, weekly plan, cardio sessions, meals. Edit this to change the plan
+js/guide.js            How-to steps, beginner mistakes, starting-weight estimates
 js/body.js             Body diagram SVGs and movement animations
 js/app.js              Rendering, tracking, rest and cardio timers, storage
 sw.js                  Offline cache (bump VERSION after changing files)
