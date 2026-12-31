@@ -6,8 +6,9 @@ const mirrorX = (x) => 200 - x;
 /* ---------- Muscle shapes ----------
    Each entry: [muscle, shape]. Shapes with `pair:true` are drawn on both sides. */
 const FRONT_SHAPES = [
-  ["shoulders", { e: [62, 72, 13, 11], pair: true }],
   ["chest", { d: "M98,66 Q82,61 72,70 Q67,90 79,100 Q92,103 98,96 Z", pair: true }],
+  ["frontDelts", { e: [65, 75, 9, 13], pair: true }],
+  ["sideDelts", { e: [52, 72, 6, 12], pair: true }],
   ["biceps", { e: [55, 106, 8, 19], pair: true }],
   ["forearms", { e: [48, 150, 7, 22], pair: true }],
   ["obliques", { e: [79, 136, 7, 22], pair: true }],
@@ -18,7 +19,8 @@ const FRONT_SHAPES = [
 
 const BACK_SHAPES = [
   ["traps", { d: "M100,47 L80,64 L100,102 L120,64 Z" }],
-  ["rearDelts", { e: [62, 72, 13, 11], pair: true }],
+  ["rearDelts", { e: [65, 75, 10, 12], pair: true }],
+  ["sideDelts", { e: [52, 72, 6, 12], pair: true }],
   ["lats", { d: "M76,78 Q63,108 82,144 L95,136 L93,104 Z", pair: true }],
   ["upperBack", { e: [88, 84, 8, 11], pair: true }],
   ["triceps", { e: [55, 106, 8, 19], pair: true }],
@@ -219,6 +221,11 @@ const ANIMS = {
     A: { head: [150, 172], shoulder: [132, 176], elbow: [146, 160], hand: [152, 166] },
     B: { head: [138, 150], shoulder: [122, 162], elbow: [136, 144], hand: [142, 152] },
   },
+  shrug: {
+    A: {},
+    B: { head: [100, 29], shoulder: [100, 50], elbow: [107, 75], hand: [110, 99] },
+    loadAt: ["hand"],
+  },
   raise: {
     view: "front",
     A: {},
@@ -227,9 +234,9 @@ const ANIMS = {
   },
   fly: {
     view: "front",
-    A: { lel: [62, 66], lha: [40, 60], rel: [138, 66], rha: [160, 60] },
-    B: { lel: [80, 84], lha: [96, 98], rel: [120, 84], rha: [104, 98] },
-    cable: [["lha", [6, 12]], ["rha", [194, 12]]],
+    A: { lel: [66, 92], lha: [48, 114], rel: [134, 92], rha: [152, 114] },
+    B: { lel: [80, 76], lha: [96, 66], rel: [120, 76], rha: [104, 66] },
+    cable: [["lha", [8, 180]], ["rha", [192, 180]]],
   },
 };
 
@@ -253,7 +260,7 @@ const ANIM_SAY = {
   facepull: ["Pull to eyes", "Return slowly"], curl: ["Curl up", "Lower slowly"], pushdown: ["Push down", "Up slowly"],
   ohExt: ["Lower behind head", "Straighten arms"], lunge: ["Lower down", "Push up"], calf: ["Rise up", "Lower slowly"],
   hipThrust: ["Drive hips up", "Lower slowly"], plank: ["Brace, body straight", "Keep breathing"],
-  crunch: ["Curl ribs up", "Lower slowly"], raise: ["Raise to shoulder height", "Lower slowly"], fly: ["Hug together", "Open slowly"],
+  crunch: ["Curl ribs up", "Lower slowly"], raise: ["Raise to shoulder height", "Lower slowly"], fly: ["Sweep up and together", "Lower slowly"], shrug: ["Shoulders up to ears", "Lower slowly"],
 };
 const ARM = ["shoulder-elbow", "elbow-hand"], LEGS = ["hip-knee", "knee-foot", "hip-knee2", "knee2-foot2"];
 const FARMS = ["lsh-lel", "lel-lha", "rsh-rel", "rel-rha"];
@@ -263,7 +270,7 @@ const ANIM_HOT = {
   deadlift: ["shoulder-hip", ...LEGS], press: ARM, ohp: ARM, ohpSeated: ARM, row: ARM, pulldown: ARM,
   seatedRow: ARM, straightArm: ARM, facepull: ARM, curl: ["elbow-hand"], pushdown: ["elbow-hand"], ohExt: ["elbow-hand"],
   calf: ["knee-foot", "foot-toe", "knee2-foot2"], hipThrust: ["shoulder-hip", "hip-knee", "hip-knee2"],
-  plank: ["shoulder-hip"], crunch: ["shoulder-hip"], raise: FARMS, fly: FARMS,
+  plank: ["shoulder-hip"], shrug: ["shoulder-head"], crunch: ["shoulder-hip"], raise: FARMS, fly: FARMS,
 };
 const BONE_W = {
   "shoulder-hip": 14, "hip-knee": 12, "hip-knee2": 12, "knee-foot": 10, "knee2-foot2": 10,

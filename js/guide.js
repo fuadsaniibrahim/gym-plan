@@ -116,17 +116,18 @@ const GUIDE = {
   cableFly: {
     start: [0.075, "cable"],
     steps: [
-      "Set both pulleys at chest height (or slightly above). Hold a handle in each hand.",
-      "Step forward into a staggered stance with a slight forward lean.",
-      "With a soft bend in the elbows, bring your hands together in a wide hugging arc.",
-      "Squeeze your chest for a second, then let your arms open slowly until you feel a stretch.",
+      "Set both pulleys at the lowest point. Hold a handle in each hand.",
+      "Step forward into a staggered stance, arms down and slightly out to the sides, soft elbows.",
+      "Sweep your hands up and together in an arc until they meet in front of your upper chest/chin.",
+      "Squeeze your upper chest for a second, then lower slowly back to the start.",
     ],
     mistakes: [
       ["Bending the elbows and pressing", "Keep the same small elbow bend the whole time."],
+      ["Shrugging the shoulders up", "Keep shoulders down; lift with the chest."],
       ["Going too heavy", "This is a squeeze exercise – light and controlled."],
-      ["Letting the arms go too far back", "Stop when hands are level with your chest – protect your shoulders."],
     ],
   },
+
   cableLatRaise: {
     start: [0.04, "cable"],
     steps: [
@@ -354,6 +355,21 @@ const GUIDE = {
       ["Elbows moving up and down", "Keep elbows fixed – only the forearms move."],
       ["Too heavy, body rocking", "Light weight and a steady stance."],
       ["Short range", "Get a full stretch behind the head each rep."],
+    ],
+  },
+
+  dbShrug: {
+    start: [0.24, "db"],
+    steps: [
+      "Stand tall with heavy-ish dumbbells at your sides, palms facing in.",
+      "Keep arms straight and lift your shoulders straight up towards your ears.",
+      "Hold the top for 1–2 seconds and squeeze.",
+      "Lower slowly until you feel a stretch in your upper traps.",
+    ],
+    mistakes: [
+      ["Rolling the shoulders in circles", "Just straight up and straight down."],
+      ["Bending the arms to lift", "Arms stay straight like ropes – the traps do the work."],
+      ["Tiny bouncy reps", "Full height, pause at the top, slow down."],
     ],
   },
 

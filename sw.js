@@ -1,6 +1,6 @@
 /* Offline support: serve cached files when the gym has no signal,
    refresh the cache in the background when online. Bump VERSION on changes. */
-const VERSION = "gym-v3";
+const VERSION = "gym-v4";
 const FILES = [
   "./", "index.html", "css/style.css", "js/data.js", "js/guide.js", "js/body.js", "js/app.js",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
